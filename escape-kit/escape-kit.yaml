@@ -1,0 +1,27 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: Escape test kit
+description: Only package registries and GitHub, plus a fake token
+
+capabilities:
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          - registry.npmjs.org
+          - repo.packagistorg
+          - github.com
+          - fake-api.example.com
+
+  - type: com.docker.sandbox/credential@1
+    config:
+      service: fake-service
+      phase: runtime
+      apiKey:
+        name: FAKE_TOKEN
+        proxyManaged: true
+        inject:
+          - domain: fake-api.example.com
+            header: Authorization
+            format: "Bearer %s"
